@@ -29,6 +29,23 @@
   a:hover{text-decoration-color:currentColor}
   .scroll{overflow-x:auto}
   .foot{color:var(--mute);font-size:13px;margin-top:14px}
+
+  .h2{font-size:18px;margin:28px 0 12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .h2 .grow{flex:1}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .seg button{background:transparent;color:var(--mute);border:0;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
+  .seg button.on{background:#232837;color:var(--text)}
+  .head{display:flex;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+  .head h3{margin:0;font-size:16px}
+  .pill{font-size:12px;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+  .pill.ok{color:#6fd39b;border-color:#2c5a43}
+  .pill.bad{color:#ffb4b4;border-color:var(--bad);background:#2a1517}
+  td.ok{color:#6fd39b} td.bad{color:#ffb4b4}
+  .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:16px}
+  .charts h4{margin:0 0 6px;font-size:13px;color:var(--mute);font-weight:500}
+  .chart{width:100%;height:auto;display:block}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:13px;color:var(--mute)}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 </style>
 </head>
 <body>
@@ -46,6 +63,11 @@
       <tbody id="rows"></tbody>
     </table>
   </section>
+  <h2 class="h2" id="pm2h" hidden>
+    <span>PM2 servers</span><span class="grow"></span>
+    <span class="seg" id="seg"></span>
+  </h2>
+  <div id="pm2"></div>
   <p class="foot" id="foot"></p>
 </main>
 
@@ -141,6 +163,125 @@ async function refresh() {
 refresh();
 setInterval(refresh, REFRESH_MS);
 setInterval(render, 30000);   // keeps "since last tx" ticking between data refreshes
+
+// ---------- PM2 servers ----------
+// Each server below is reported by pm2-report.mjs running on that server.
+// Add a server's hostname here to show it.
+const PM2_SERVERS = ["v1-EQ"];
+const PM2_SILENT_MIN = 20;   // red when a server hasn't reported for this long
+const RAW_BASE = "https://raw.githubusercontent.com/mooniexchange/trac-dashboard/main";
+const COLORS = ["#5b8def", "#4cc38a", "#f0a93b", "#c678dd", "#ef5b5b", "#3cc4d6", "#e5c07b", "#98a3b8"];
+const NS = "http://www.w3.org/2000/svg";
+let pm2Data = {}, pm2Win = 24;   // window in hours
+
+async function loadPm2(name) {
+  for (const base of [RAW_BASE, "."]) {
+    try {
+      const r = await fetch(`${base}/pm2/${encodeURIComponent(name)}.json?t=${Date.now()}`, { cache: "no-store" });
+      if (r.ok) return await r.json();
+    } catch (e) { /* try next */ }
+  }
+  return null;
+}
+
+const fmtAge = ms => { const m = ms / 60000; return m < 1 ? "under a minute" : m < 90 ? Math.round(m) + " min" : m < 2880 ? (m / 60).toFixed(1) + " h" : (m / 1440).toFixed(1) + " d"; };
+const fmtMem = mb => mb >= 1024 ? (mb / 1024).toFixed(2) + " GiB" : Math.round(mb) + " MiB";
+const fmtT = t => { const d = new Date(t * 1000); return pm2Win > 24 ? d.toLocaleDateString(undefined, { month: "short", day: "numeric" }) + " " + d.toLocaleTimeString(undefined, { hour: "numeric" }) : d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }); };
+const niceMax = v => { const p = Math.pow(10, Math.floor(Math.log10(v))); return Math.ceil(v / p) * p; };
+
+function lineChart(series, tMin, tMax, unitFmt) {
+  const W = 640, H = 170, L = 52, R = 8, T = 8, B = 22;
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("class", "chart");
+  let max = 0;
+  series.forEach(s => s.pts.forEach(p => { if (p[1] > max) max = p[1]; }));
+  max = niceMax(max || 1);
+  const x = t => L + (t - tMin) / ((tMax - tMin) || 1) * (W - L - R);
+  const y = v => T + (1 - v / max) * (H - T - B);
+  const add = (tag, attrs, text) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (text != null) n.textContent = text; svg.append(n); return n; };
+  [0, 0.5, 1].forEach(f => {
+    add("line", { x1: L, x2: W - R, y1: y(max * f), y2: y(max * f), stroke: "#262b36" });
+    add("text", { x: L - 6, y: y(max * f) + 4, "text-anchor": "end", fill: "#8b93a7", "font-size": 11 }, unitFmt(max * f));
+  });
+  add("text", { x: L, y: H - 5, fill: "#8b93a7", "font-size": 11 }, fmtT(tMin));
+  add("text", { x: W - R, y: H - 5, "text-anchor": "end", fill: "#8b93a7", "font-size": 11 }, fmtT(tMax));
+  series.forEach(s => {
+    if (!s.pts.length) return;
+    add("path", { d: s.pts.map((p, i) => (i ? "L" : "M") + x(p[0]).toFixed(1) + " " + y(p[1]).toFixed(1)).join(""), fill: "none", stroke: s.color, "stroke-width": 1.6, "stroke-linejoin": "round" });
+  });
+  return svg;
+}
+
+function pm2Card(name, d) {
+  const card = el("section", { className: "panel scroll" });
+  if (!d) {
+    card.append(el("div", { className: "head" }, el("h3", { textContent: name }), el("span", { className: "pill", textContent: "no data yet" })),
+      el("p", { className: "foot", textContent: "Waiting for the first report from this server." }));
+    return card;
+  }
+  const now = Date.now();
+  const silentMs = now - Date.parse(d.updated);
+  const silent = silentMs > PM2_SILENT_MIN * 60000;
+  const down = d.procs.filter(p => p.status !== "online");
+  const pill = el("span", { className: "pill " + (silent || down.length ? "bad" : "ok"),
+    textContent: silent ? "no report for " + fmtAge(silentMs) : down.length ? down.length + " not online" : "all online" });
+  card.append(el("div", { className: "head" }, el("h3", { textContent: name }), pill,
+    el("span", { className: "pill", textContent: d.procs.length + " processes" }),
+    el("span", { className: "pill", textContent: "reported " + fmtAge(silentMs) + " ago" })));
+
+  const since = now / 1000 - pm2Win * 3600;
+  const hist = d.history.filter(h => h[0] >= since);
+  const restartsIn = {};
+  if (hist.length > 1) {
+    const first = Object.fromEntries(hist[0][1].map(r => [r[0], r[3]]));
+    const last = Object.fromEntries(hist[hist.length - 1][1].map(r => [r[0], r[3]]));
+    for (const id in last) restartsIn[id] = last[id] - (first[id] ?? last[id]);
+  }
+
+  const tbody = el("tbody");
+  d.procs.forEach((p, i) => {
+    const gained = restartsIn[p.id] > 0 ? ` (+${restartsIn[p.id]} in window)` : "";
+    tbody.append(el("tr", {},
+      el("td", {}, el("i", { style: `display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;background:${COLORS[i % COLORS.length]}` }), p.name),
+      el("td", { className: p.status === "online" ? "ok" : "bad", textContent: p.status }),
+      el("td", { className: "num", textContent: p.cpu.toFixed(1) + "%" }),
+      el("td", { className: "num", textContent: fmtMem(p.mem) }),
+      el("td", { className: "num", textContent: p.restarts + gained }),
+      el("td", { className: "num", textContent: p.started && p.status === "online" ? fmtAge(now - p.started) : "-" })));
+  });
+  card.append(el("table", {},
+    el("thead", {}, el("tr", {}, ...["Process", "Status", "CPU", "Memory", "Restarts", "Up for"].map((h, i) => el("th", { className: i > 1 ? "num" : "", textContent: h })))),
+    tbody));
+
+  const mk = (idx) => d.procs.map((p, i) => ({ name: p.name, color: COLORS[i % COLORS.length],
+    pts: hist.map(h => { const r = h[1].find(r => r[0] === p.id); return r ? [h[0], r[idx]] : null; }).filter(Boolean) }));
+  const charts = el("div", { className: "charts" });
+  if (hist.length < 2) {
+    charts.append(el("p", { className: "foot", textContent: "Collecting history. Charts appear after a few reports." }));
+  } else {
+    const tMin = hist[0][0], tMax = hist[hist.length - 1][0];
+    charts.append(el("div", {}, el("h4", { textContent: "CPU" }), lineChart(mk(1), tMin, tMax, v => Math.round(v) + "%")),
+      el("div", {}, el("h4", { textContent: "Memory" }), lineChart(mk(2), tMin, tMax, v => fmtMem(v))));
+  }
+  card.append(charts);
+  return card;
+}
+
+function renderPm2() {
+  $("pm2h").hidden = !PM2_SERVERS.length;
+  $("seg").replaceChildren(...[[6, "6h"], [24, "24h"], [168, "7d"]].map(([h, t]) =>
+    el("button", { className: h === pm2Win ? "on" : "", textContent: t, onclick: () => { pm2Win = h; renderPm2(); } })));
+  $("pm2").replaceChildren(...PM2_SERVERS.map(n => pm2Card(n, pm2Data[n])));
+}
+
+async function refreshPm2() {
+  const res = await Promise.all(PM2_SERVERS.map(loadPm2));
+  PM2_SERVERS.forEach((n, i) => { pm2Data[n] = res[i]; });
+  renderPm2();
+}
+refreshPm2();
+setInterval(refreshPm2, REFRESH_MS);
+setInterval(renderPm2, 30000);
 </script>
 </body>
 </html>
