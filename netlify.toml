@@ -1,0 +1,10 @@
+[build]
+  publish = "."
+  # Skip Netlify builds when only the data file changed (the page reads the data
+  # straight from GitHub), so hourly updates don't use up deploys.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- index.html netlify.toml"
+
+[[headers]]
+  for = "/validators.json"
+  [headers.values]
+    Cache-Control = "no-cache"

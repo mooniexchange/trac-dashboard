@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trac validator balances</title>
+<style>
+  :root{--bg:#0f1115;--panel:#171a21;--line:#262b36;--text:#e8eaf0;--mute:#8b93a7;--bar:#5b8def;--warn:#f0a93b;--bad:#ef5b5b}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  main{max-width:980px;margin:0 auto;padding:32px 20px 48px}
+  h1{margin:0 0 6px;font-size:26px;letter-spacing:-.01em}
+  #lead{margin:0 0 20px;color:var(--mute)}
+  #lead b{color:var(--text);font-weight:600}
+  #stale{margin:0 0 18px;padding:10px 14px;border:1px solid var(--bad);border-radius:8px;color:#ffb4b4;background:#2a1517}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:18px}
+  .bar-row{display:grid;grid-template-columns:44px 1fr 84px;gap:12px;align-items:center;margin:7px 0}
+  .bar-row .lic{color:var(--mute);font-variant-numeric:tabular-nums}
+  .track{height:14px;background:#1f2430;border-radius:7px;overflow:hidden}
+  .fill{height:100%;background:var(--bar);border-radius:7px;transition:width .4s}
+  .bar-row .val{text-align:right;font-variant-numeric:tabular-nums}
+  table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{color:var(--mute);font-weight:500;font-size:13px}
+  td.num,th.num{text-align:right}
+  tr:last-child td{border-bottom:0}
+  tr.quiet td{color:var(--warn)}
+  a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+  a:hover{text-decoration-color:currentColor}
+  .scroll{overflow-x:auto}
+  .foot{color:var(--mute);font-size:13px;margin-top:14px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Trac validator balances</h1>
+  <p id="lead">Loading…</p>
+  <div id="stale" hidden></div>
+  <section class="panel" id="bars" aria-label="Balance per validator"></section>
+  <section class="panel scroll">
+    <table>
+      <thead><tr>
+        <th>License</th><th>Address</th><th class="num">Balance</th>
+        <th>Last transaction (your time)</th><th class="num">Since last tx</th><th class="num">Transactions</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+  <p class="foot" id="foot"></p>
+</main>
+
+<script>
+// Where the hourly data file lives. Points at the GitHub repo that holds the data
+// If that fails, the page falls back to validators.json next to it.
+const DATA_URLS = [
+  "https://raw.githubusercontent.com/mooniexchange/trac-dashboard/main/validators.json",
+  "./validators.json"
+].filter(u => !u.includes("YOUR_"));
+
+const QUIET_HOURS = 6;     // amber when a validator has been quiet longer than this
+const STALE_HOURS = 3;     // warning banner when the data file is older than this
+const REFRESH_MS = 60000;  // page re-reads the data file every minute
+
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => {
+  const n = Object.assign(document.createElement(tag), props);
+  kids.forEach(k => n.append(k));
+  return n;
+};
+const fmtHours = h => h < 1 ? Math.max(1, Math.round(h * 60)) + " min" : h < 48 ? h.toFixed(1) + " h" : (h / 24).toFixed(1) + " d";
+const fmtBal = n => n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+const short = a => a.slice(0, 10) + "…" + a.slice(-5);
+
+async function load() {
+  let lastErr;
+  for (const url of DATA_URLS) {
+    try {
+      const r = await fetch(url + "?t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) throw new Error(url + " -> " + r.status);
+      const data = await r.json();
+      if (!Array.isArray(data) || !data.length) throw new Error("empty data");
+      return data;
+    } catch (e) { lastErr = e; }
+  }
+  throw lastErr;
+}
+
+let data = null;
+
+function render() {
+  if (!data) return;
+  const now = Date.now();
+  const rows = data.map(r => ({ ...r, hours: (now - Date.parse(r.last_tx_utc)) / 36e5 }));
+  const total = rows.reduce((a, r) => a + r.balance, 0);
+  const quiet = rows.filter(r => r.hours > QUIET_HOURS);
+  const checked = Date.parse(data[0].checked_at);
+
+  const lead = $("lead");
+  lead.replaceChildren(
+    el("b", { textContent: rows.length + " validators" }), " hold ",
+    el("b", { textContent: fmtBal(total) + " TRAC" }), " together. ",
+    quiet.length
+      ? el("span", {}, el("b", { textContent: String(quiet.length) }), ` quiet for more than ${QUIET_HOURS} hours (amber).`)
+      : `All have transacted in the last ${QUIET_HOURS} hours.`
+  );
+
+  const ageH = (now - checked) / 36e5;
+  const stale = $("stale");
+  stale.hidden = !(ageH > STALE_HOURS);
+  stale.textContent = `Data is ${fmtHours(ageH)} old. The hourly update may have stopped, so check the GitHub Actions tab.`;
+
+  const max = Math.max(...rows.map(r => r.balance));
+  $("bars").replaceChildren(...rows.map(r =>
+    el("div", { className: "bar-row" },
+      el("span", { className: "lic", textContent: "#" + r.license }),
+      el("div", { className: "track" }, el("div", { className: "fill", style: `width:${(r.balance / max * 100).toFixed(1)}%` })),
+      el("span", { className: "val", textContent: fmtBal(r.balance) }))));
+
+  $("rows").replaceChildren(...rows.map(r => {
+    const tr = el("tr", { className: r.hours > QUIET_HOURS ? "quiet" : "" });
+    const a = el("a", { href: "https://explorer.trac.network/address/" + r.address + "?validator=true", target: "_blank", rel: "noopener", textContent: short(r.address), title: r.address });
+    tr.append(
+      el("td", { textContent: r.license }),
+      el("td", {}, a),
+      el("td", { className: "num", textContent: fmtBal(r.balance) }),
+      el("td", { textContent: new Date(r.last_tx_utc).toLocaleString() }),
+      el("td", { className: "num", textContent: fmtHours(r.hours) }),
+      el("td", { className: "num", textContent: r.tx_count.toLocaleString() }));
+    return tr;
+  }));
+
+  $("foot").textContent = "Data read from explorer.trac.network every hour, last at " + new Date(checked).toLocaleString() + ". This page re-checks for new data every minute.";
+}
+
+async function refresh() {
+  try { data = await load(); }
+  catch (e) { if (!data) { $("lead").textContent = "Could not load validators.json (" + e.message + ")."; return; } }
+  render();
+}
+
+refresh();
+setInterval(refresh, REFRESH_MS);
+setInterval(render, 30000);   // keeps "since last tx" ticking between data refreshes
+</script>
+</body>
+</html>
