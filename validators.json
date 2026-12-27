@@ -2,20 +2,20 @@
  {
   "license": 53,
   "address": "trac1mrnntaay4q0ykgjhmle0anekl7cpncymdd208mjq0phfxc8mx2wsfujyw5",
-  "balance": 60.4075,
-  "last_tx_utc": "2026-12-27T00:53:51Z",
-  "tx_count": 3913,
-  "last_tx_hash": "8646a0d61bacc3926f832675aec5ee62ad6d97844a8c6fd8e2f9655aecdfcd3e",
-  "checked_at": "2026-12-27T01:03:47.556Z"
+  "balance": 60.4825,
+  "last_tx_utc": "2026-12-27T01:46:18Z",
+  "tx_count": 3918,
+  "last_tx_hash": "59b2b627952d7007442cb86f3e92dfaae65cf9a5c30caae892a04a6e8fc5263e",
+  "checked_at": "2026-12-27T02:03:39.753Z"
  },
  {
   "license": 54,
   "address": "trac16fkg489uktcnh5xphm58tatryx6hs2erk2f8vq9p4nf3zun39wnqktc8hg",
-  "balance": 48.685,
-  "last_tx_utc": "2026-12-27T00:46:50Z",
-  "tx_count": 3115,
-  "last_tx_hash": "98906a39d409d20752d21dd605ac0d05c1f2f665d254022f17d193bfe8bf7b31",
-  "checked_at": "2026-12-27T01:03:47.556Z"
+  "balance": 48.715,
+  "last_tx_utc": "2026-12-27T01:54:39Z",
+  "tx_count": 3117,
+  "last_tx_hash": "b27d94c4c12e5f602cf38dda51eadd43656593b8e63485020ce5fab9cfca1339",
+  "checked_at": "2026-12-27T02:03:39.753Z"
  },
  {
   "license": 55,
@@ -24,16 +24,16 @@
   "last_tx_utc": "2026-12-27T00:34:06Z",
   "tx_count": 3167,
   "last_tx_hash": "e63fd22d6f56acd6da5a0a999d03384c81743a8ec9bab4db01f6f7611a4651e1",
-  "checked_at": "2026-12-27T01:03:47.556Z"
+  "checked_at": "2026-12-27T02:03:39.753Z"
  },
  {
   "license": 56,
   "address": "trac1ldm0478aqrjjsn0rph70y2zkda386exr82nzqttn4c8g9wk4cs2q2zxtav",
-  "balance": 64.4425,
-  "last_tx_utc": "2026-12-27T00:38:19Z",
-  "tx_count": 4156,
-  "last_tx_hash": "a4e2265de5132d5b0c5a1657282fc5862a210585fe6eb116467c231d002ca7e1",
-  "checked_at": "2026-12-27T01:03:47.556Z"
+  "balance": 64.4875,
+  "last_tx_utc": "2026-12-27T01:43:37Z",
+  "tx_count": 4159,
+  "last_tx_hash": "e730cc3e753e7e37116470430012ed950848c8855fa5438931dc19ce878b5d2f",
+  "checked_at": "2026-12-27T02:03:39.753Z"
  },
  {
   "license": 57,
@@ -42,7 +42,7 @@
   "last_tx_utc": "2026-12-25T02:52:07Z",
   "tx_count": 3314,
   "last_tx_hash": "ba8e43bcb6a1cf7be0771d65f9a07dc2257a019f122585c48a7bc57476497029",
-  "checked_at": "2026-12-27T01:03:47.556Z"
+  "checked_at": "2026-12-27T02:03:39.753Z"
  },
  {
   "license": 58,
@@ -51,7 +51,7 @@
   "last_tx_utc": "2026-12-25T21:45:18Z",
   "tx_count": 4220,
   "last_tx_hash": "298fccff3b304abd7927e7878a204cde6cd3d1430ec52f2e60ed9b4840bb5af9",
-  "checked_at": "2026-12-27T01:03:47.556Z"
+  "checked_at": "2026-12-27T02:03:39.753Z"
  },
  {
   "license": 59,
@@ -60,7 +60,7 @@
   "last_tx_utc": "2026-12-26T23:31:17Z",
   "tx_count": 2443,
   "last_tx_hash": "b004d6ed21aa7c72a011ef3a08d76a38b376d231ffcb3ea9b5b076cd324b4802",
-  "checked_at": "2026-12-27T01:03:47.556Z"
+  "checked_at": "2026-12-27T02:03:39.753Z"
  },
  {
   "license": 60,
@@ -69,24 +69,24 @@
   "last_tx_utc": "2026-12-26T22:34:19Z",
   "tx_count": 2543,
   "last_tx_hash": "b8fea03dc009d8f407a2adfa229c25fdcdde70f91f2732efee8835e752dd84c1",
-  "checked_at": "2026-12-27T01:03:47.556Z"
+  "checked_at": "2026-12-27T02:03:39.753Z"
  },
  {
   "license": 61,
   "address": "trac17htr8mpx62cqdhccv8hhulw3zahpfcv4nysnxzrjcycm9mtn0ttsv9297f",
-  "balance": 55.045,
-  "last_tx_utc": "2026-12-26T23:39:49Z",
-  "tx_count": 3565,
-  "last_tx_hash": "0cf29574cc2f51539d049324ac47a0e4cf4b98b265b915eb6e74f1b01db6d257",
-  "checked_at": "2026-12-27T01:03:47.556Z"
+  "balance": 55.09,
+  "last_tx_utc": "2026-12-27T01:40:37Z",
+  "tx_count": 3568,
+  "last_tx_hash": "fe1585b46aa4811b4b3ead986829d7b33ce91698f1bd7069f62cf117258a40ee",
+  "checked_at": "2026-12-27T02:03:39.753Z"
  },
  {
   "license": 62,
   "address": "trac1q8hp6qzzwh4jjg83nj9t4pc7rck070hras99e9akhgzwyr2qjf6qh7v9pp",
-  "balance": 56.275,
-  "last_tx_utc": "2026-12-27T01:01:45Z",
-  "tx_count": 3670,
-  "last_tx_hash": "398fac941b6a1532ee91f1cec9091a76ed987da1b9236f5971db01850d44d352",
-  "checked_at": "2026-12-27T01:03:47.556Z"
+  "balance": 56.305,
+  "last_tx_utc": "2026-12-27T01:56:08Z",
+  "tx_count": 3672,
+  "last_tx_hash": "4f6f940ac5a0e89c4c73f695b41e1608f49bf5ad297fa208b3ecc6c78184814e",
+  "checked_at": "2026-12-27T02:03:39.753Z"
  }
 ]
