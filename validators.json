@@ -2,11 +2,11 @@
  {
   "license": 53,
   "address": "trac1mrnntaay4q0ykgjhmle0anekl7cpncymdd208mjq0phfxc8mx2wsfujyw5",
-  "balance": 61.2475,
-  "last_tx_utc": "2026-12-28T13:08:21Z",
-  "tx_count": 3969,
-  "last_tx_hash": "362383e19680d6ee6fedba3cf8fc1b4ddf03e23287eb9053cb1f2f6d8ef82228",
-  "checked_at": "2026-12-28T14:03:45.489Z"
+  "balance": 61.2775,
+  "last_tx_utc": "2026-12-28T14:34:48Z",
+  "tx_count": 3971,
+  "last_tx_hash": "e007f46f5b144caf79eff9a2562405b86efabfea5b4468d6dbd362f2f10c5f3c",
+  "checked_at": "2026-12-28T15:03:45.656Z"
  },
  {
   "license": 54,
@@ -15,25 +15,25 @@
   "last_tx_utc": "2026-12-28T13:02:36Z",
   "tx_count": 3178,
   "last_tx_hash": "3c968c06ff1d1272f84e1fb3b8515aaae598abd4f267c7285fbb423eb2115a59",
-  "checked_at": "2026-12-28T14:03:45.489Z"
+  "checked_at": "2026-12-28T15:03:45.656Z"
  },
  {
   "license": 55,
   "address": "trac12c04q2sdeth84geska3zr9fg2t984jvm4yu03vpkdscthp2fhacsewwmyh",
-  "balance": 49.33,
-  "last_tx_utc": "2026-12-28T13:24:05Z",
-  "tx_count": 3200,
-  "last_tx_hash": "de11b53d2d4ce1fafe58a9735c64dd9cfedb143a2752f30485bdee3ab8ee2906",
-  "checked_at": "2026-12-28T14:03:45.489Z"
+  "balance": 49.375,
+  "last_tx_utc": "2026-12-28T14:51:07Z",
+  "tx_count": 3203,
+  "last_tx_hash": "d6d0c81b872d5e9b4ef8702b032343f7b66b4dcc2452416352cf48642dde189a",
+  "checked_at": "2026-12-28T15:03:45.656Z"
  },
  {
   "license": 56,
   "address": "trac1ldm0478aqrjjsn0rph70y2zkda386exr82nzqttn4c8g9wk4cs2q2zxtav",
-  "balance": 65.8525,
-  "last_tx_utc": "2026-12-28T13:56:22Z",
-  "tx_count": 4250,
-  "last_tx_hash": "9a5db80455d69682f79d1413f3b570d98d4380018e1eca21af1e7418dc4d30ed",
-  "checked_at": "2026-12-28T14:03:45.489Z"
+  "balance": 65.8675,
+  "last_tx_utc": "2026-12-28T14:10:50Z",
+  "tx_count": 4251,
+  "last_tx_hash": "1bf803630e5095c1987717efc0b1e25fb65bb9563a6e844a08c4e55751b6dcdb",
+  "checked_at": "2026-12-28T15:03:45.656Z"
  },
  {
   "license": 57,
@@ -42,34 +42,34 @@
   "last_tx_utc": "2026-12-28T12:57:06Z",
   "tx_count": 3335,
   "last_tx_hash": "09fde3ca8c6ad499b49390c93622379cd2b2188c64cdd95e5c03e1d3902c3513",
-  "checked_at": "2026-12-28T14:03:45.489Z"
+  "checked_at": "2026-12-28T15:03:45.656Z"
  },
  {
   "license": 58,
   "address": "trac1wc0gf6n62ddpdzeee485xls9jue82k0wke2era6lc2mhpuyavw7skwuyf7",
-  "balance": 64.9975,
-  "last_tx_utc": "2026-12-28T12:46:37Z",
-  "tx_count": 4239,
-  "last_tx_hash": "bffb8cb5260b545aa5b5301415a8c6a78d05ef7a565141045e7105f3792c6589",
-  "checked_at": "2026-12-28T14:03:45.489Z"
+  "balance": 65.0275,
+  "last_tx_utc": "2026-12-28T14:24:38Z",
+  "tx_count": 4241,
+  "last_tx_hash": "30c0383ac0ee1c3e84bb1525c9bcfb8113627bd667571a1e0754b154344b201b",
+  "checked_at": "2026-12-28T15:03:45.656Z"
  },
  {
   "license": 59,
   "address": "trac1urse46pdlyydzcx838y6jhq9wr57xewhk40yl59xwh7g37qylpaqypclq5",
-  "balance": 38.7625,
-  "last_tx_utc": "2026-12-28T12:52:07Z",
-  "tx_count": 2478,
-  "last_tx_hash": "0914f54d4df37ae117af675fc86bf604fb24cabc145170cb4efad438a7197bb5",
-  "checked_at": "2026-12-28T14:03:45.489Z"
+  "balance": 38.7775,
+  "last_tx_utc": "2026-12-28T14:54:40Z",
+  "tx_count": 2479,
+  "last_tx_hash": "f2d7ad798baf90c6bae32b96582e60876193b59635d2032dbc51fe0263ce3152",
+  "checked_at": "2026-12-28T15:03:45.656Z"
  },
  {
   "license": 60,
   "address": "trac13220hadr9hdamf2v8djcyhdpntnq0z5fneeyeqtef2g07adnj83s0qgyj4",
-  "balance": 39.94,
-  "last_tx_utc": "2026-12-28T10:11:36Z",
-  "tx_count": 2553,
-  "last_tx_hash": "8dca232b5494ba50f9b137e442907ab8625f047a059bdfa89c11dbf0104148e0",
-  "checked_at": "2026-12-28T14:03:45.489Z"
+  "balance": 39.97,
+  "last_tx_utc": "2026-12-28T14:34:18Z",
+  "tx_count": 2555,
+  "last_tx_hash": "4cd62d53509f73a55327a5a9b363ffc0be410abe68749fc9b722a5cefb0662cd",
+  "checked_at": "2026-12-28T15:03:45.656Z"
  },
  {
   "license": 61,
@@ -78,7 +78,7 @@
   "last_tx_utc": "2026-12-28T13:54:20Z",
   "tx_count": 3629,
   "last_tx_hash": "c2a852d0a2177d4df1e6bacb76d87b87e7c36a3bd19021ea98c2fa299a1e2417",
-  "checked_at": "2026-12-28T14:03:45.489Z"
+  "checked_at": "2026-12-28T15:03:45.656Z"
  },
  {
   "license": 62,
@@ -87,6 +87,6 @@
   "last_tx_utc": "2026-12-28T12:12:35Z",
   "tx_count": 3703,
   "last_tx_hash": "0b3be3f8021001905bbc4020dd8dde1ac61940b4dc8d20fbc942375e53cd62e2",
-  "checked_at": "2026-12-28T14:03:45.489Z"
+  "checked_at": "2026-12-28T15:03:45.656Z"
  }
 ]
